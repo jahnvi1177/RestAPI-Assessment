@@ -30,7 +30,6 @@ public class TrackController {
     @GetMapping("/tracks")
     public ResponseEntity<List<Track>> getTracks() {
         List<Track> list = trackRepository.findAll();
-//        return ResponseEntity.ok(list);
         return new ResponseEntity<>(list, HttpStatus.OK);
     }
 
@@ -38,7 +37,6 @@ public class TrackController {
     @GetMapping("/tracks/search")
     public ResponseEntity<List<Track>> getTracksByTitle(@RequestParam String title) {
         List<Track> list = trackRepository.findByTitle(title);
-//        return ResponseEntity.ok(list);
         return new ResponseEntity<>(list, HttpStatus.OK);
     }
 
@@ -52,10 +50,5 @@ public class TrackController {
 		}else {
 			return new ResponseEntity<Object>("Track Not Found", HttpStatus.NOT_FOUND);
 		}
-//        if (track.isPresent()) {
-//            return ResponseEntity.ok(track.get());
-//        } else {
-//            return ResponseEntity.status(404).body("Track Not Found");
-//        }
     }
 }
